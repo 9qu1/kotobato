@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>あそびかた｜コトバト</title>
+<meta name="description" content="コトバトのルール説明。親だけが知るヒミツのキジュンを、ワードバトルの勝敗から見抜く大喜利パーティゲーム。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .rules-wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 70px; }
+  .rules-head { text-align: center; padding: 14px 0 4px; }
+  .rules-logo { font-family: "Dela Gothic One", sans-serif; font-size: 30px; text-decoration: none; color: var(--ink); }
+  .rules-logo span { color: var(--red); }
+  .rules-title { font-family: "Dela Gothic One", sans-serif; font-size: 21px; margin-top: 6px; }
+  .sec-h {
+    font-family: "Dela Gothic One", sans-serif; font-size: 16px;
+    margin: 30px 0 10px; padding-left: 10px; border-left: 4px solid var(--red);
+  }
+  .rules-wrap p { margin: 8px 0; }
+  .rules-wrap li { margin: 5px 0; }
+  .rules-wrap ul { padding-left: 1.3em; margin: 8px 0; }
+  .fact-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .fact-row:last-child { border-bottom: none; }
+  .fact-row b { white-space: nowrap; }
+  .fact-row span { text-align: right; color: var(--mut); }
+  .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .role-card { border-radius: 12px; padding: 13px; font-size: 13px; line-height: 1.65; }
+  .role-card .rt { font-family: "Dela Gothic One", sans-serif; font-size: 15px; margin-bottom: 4px; }
+  .role-card.oya { background: var(--red-bg); border: 1.5px solid var(--red); }
+  .role-card.oya .rt { color: var(--red); }
+  .role-card.ko { background: var(--blue-bg); border: 1.5px solid var(--blue); }
+  .role-card.ko .rt { color: var(--blue); }
+  .step-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+  .step-item { display: grid; grid-template-columns: 40px 1fr; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .step-no { font-family: "Dela Gothic One", sans-serif; font-size: 19px; color: var(--red); padding-top: 1px; }
+  .step-item h3 { font-size: 15px; margin: 0 0 3px; }
+  .step-item p { font-size: 13.5px; color: var(--mut); margin: 0 0 4px; }
+  .step-item .pt { display: inline-block; background: var(--gold-bg); color: var(--gold); border-radius: 6px; padding: 0 8px; font-size: 12px; font-weight: 700; }
+  .mini-arena { position: relative; display: grid; gap: 8px; margin: 12px 0; }
+  .pts-table { display: grid; gap: 8px; margin: 10px 0; }
+  .pts-row { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 15px; font-size: 14px; }
+  .pts-row b { font-family: "Dela Gothic One", sans-serif; color: var(--gold); font-size: 17px; }
+  .back-btn { display: block; text-align: center; text-decoration: none; margin-top: 30px; }
+  .ex-tag { display: inline-block; background: var(--panel2); border-radius: 6px; padding: 1px 8px; font-size: 12px; color: var(--ink); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="rules-wrap">
+
+  <header class="rules-head">
+    <a class="rules-logo" href="./">コト<span>バト</span></a>
+    <div class="rules-title">📖 あそびかた</div>
+  </header>
+
+  <div class="sec-h">どんなゲーム？</div>
+  <div class="panel">
+    <p><strong>親だけが知っている「ヒミツのキジュン」を、ワードバトルの勝敗から見抜くゲーム</strong>です。</p>
+    <p class="small">子はどんなワードでも出せます。親はキジュンに照らして「どっちのワードが上か」を主観で判定（軍配）。その勝ち負けのクセだけがヒント。最後の決戦で、いちばんキジュンに合うワードを出した人が優勝！</p>
+    <span class="ex-tag">キジュンの例：「深夜3時に冷蔵庫の中で見つけたら、いちばんイヤなもの」</span>
+  </div>
+
+  <div class="panel">
+    <div class="fact-row"><b>人数</b><span>3〜16人（おすすめは4〜8人）</span></div>
+    <div class="fact-row"><b>時間</b><span>1ラウンド約5分・好きなだけ連戦OK</span></div>
+    <div class="fact-row"><b>へやのルール</b><span>王者pt上限／ワード数・時間制限をホストが設定可</span></div>
+    <div class="fact-row"><b>必要なもの</b><span>スマホかPCだけ。アプリ不要</span></div>
+    <div class="fact-row"><b>集まりかた</b><span>4桁コード or 招待リンク</span></div>
+  </div>
+
+  <div class="sec-h">役割</div>
+  <div class="role-cards">
+    <div class="role-card oya">
+      <div class="rt">👑 親（1人）</div>
+      キジュンを決めてヒミツにする。バトルのジャッジ役。毎ラウンド「親になる！」の立候補制で、やりたい人が何回やってもOK
+    </div>
+    <div class="role-card ko">
+      <div class="rt">⚡ 子（全員）</div>
+      ワードを出して王者に挑戦。勝敗からキジュンを推理して、決戦で優勝ワードを狙う
+    </div>
+  </div>
+
+  <div class="sec-h">1ラウンドの流れ</div>
+  <ol class="step-list">
+    <li class="step-item">
+      <span class="step-no">1</span>
+      <div>
+        <h3>親がキジュンを選ぶ 🤫</h3>
+        <p>3つの候補から選ぶか、自分で書く。ぜったいヒミツ。「はじめの王者ワード」も選んでバトル開始！</p>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-no">2</span>
+      <div>
+        <h3>調査フェイズ ⚔️</h3>
+        <p>子は思いついたワードをどんどん出す（困ったら🌱タネカード。交換もできる）。親は王者ワードと比べて<strong>軍配</strong>を上げる。勝った方が新王者！</p>
+        <p>🪦にたおれたワードが並ぶから、「なにが勝ってなにが負けたか」でキジュンを推理しよう。ホストの設定でワード数か時間の上限に達すると、自動で決戦フェイズへ！</p>
+        <span class="pt">王者からの奪取 +1pt（ホスト設定で1人あたりの上限あり）</span>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-no">3</span>
+      <div>
+        <h3>決戦フェイズ 🔔</h3>
+        <p>親が「打ち切って決戦へ！」を押したら、<strong>45秒</strong>で全員が最終ワードを同時提出。親はだれのワードか分からない状態で優勝を選ぶ。</p>
+        <span class="pt">優勝ワード +2pt</span>
+      </div>
+    </li>
+    <li class="step-item">
+      <span class="step-no">4</span>
+      <div>
+        <h3>キジュン公開！ 🎉</h3>
+        <p>決戦に出そろったワードも、だれのワードだったかぜんぶ公開。「そういうことか！」を味わったら、次にやりたい人が「親になる！」で立候補。ホストがゲームを締めたら、合計ポイントで最終順位！</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="sec-h">バトルのイメージ</div>
+  <div class="mini-arena">
+    <div class="corner-card red-card">
+      <div class="corner-tag red-tag">👑 暫定チャンピオン <span class="streak">2連勝</span></div>
+      <div class="corner-word">電波望遠鏡</div>
+    </div>
+    <div class="vs-medal">VS</div>
+    <div class="corner-card blue-card">
+      <div class="corner-tag blue-tag">⚡ 挑戦ワード</div>
+      <div class="corner-word">機嫌のいい赤ちゃん</div>
+    </div>
+  </div>
+  <p class="small" style="text-align:center">キジュンが「夜空に浮かんでいたら面白いもの」なら…どっちに軍配？🥊<br>正解はない！親の主観がぜんぶ！</p>
+
+  <div class="sec-h">ポイント</div>
+  <div class="pts-table">
+    <div class="pts-row"><span>👑 調査フェイズで王者をたおす（奪取）</span><b>+1pt</b></div>
+    <div class="pts-row"><span>🏆 決戦フェイズで優勝ワードに選ばれる</span><b>+2pt</b></div>
+  </div>
+
+  <div class="sec-h">勝つコツ</div>
+  <div class="panel">
+    <ul>
+      <li><strong>序盤はバラまく</strong> — ジャンルの違うワード（モノ・人・状況・音…）を出して、親の反応を探ろう</li>
+      <li><strong>🪦を読む</strong> — 負けたワードの共通点は「キジュンじゃない方向」のヒント</li>
+      <li><strong>王者に寄せて外す</strong> — 王者と似た系統で少しずらすと、キジュンの輪郭が見えてくる</li>
+      <li><strong>親は即断でOK</strong> — 迷ったらノリ！ 理不尽な軍配も含めて楽しいゲームです</li>
+    </ul>
+  </div>
+
+  <div class="sec-h">こまったとき</div>
+  <div class="panel">
+    <ul>
+      <li><strong>通信が切れた／画面がロックされた</strong> → 開き直せば自動で同じ席にもどれます</li>
+      <li><strong>親が切断したまま</strong> → ホストの画面に「親をスキップ」ボタンが出ます</li>
+      <li><strong>ページがなかなか開かない</strong> → サーバーがお昼寝中かも。30秒ほど待ってね</li>
+    </ul>
+  </div>
+
+  <a class="back-btn btn red big" href="./">🥊 ゲームにもどる</a>
+
+</div>
+</body>
+</html>

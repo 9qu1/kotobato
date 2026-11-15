@@ -1,0 +1,335 @@
+/* コトバト - dark arena theme */
+:root {
+  --bg: #13141C;
+  --panel: #1F2130;
+  --panel2: #282B3C;
+  --ink: #F2F0E8;
+  --mut: #9298B0;
+  --line: #333750;
+  --red: #FF5A47;
+  --red-bg: #3B211E;
+  --blue: #7C92F2;
+  --blue-bg: #232A48;
+  --gold: #F5C64F;
+  --gold-bg: #3A3220;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100dvh;
+}
+#app { max-width: 520px; margin: 0 auto; padding: 14px 14px 60px; }
+
+.hide { display: none !important; }
+.display, .logo, .lobby-code, .corner-word, .vs-medal, .final-title, .final-count,
+.winner-word, .reveal-kijun, .step-title, .go-rank {
+  font-family: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 400;
+}
+
+button { font-family: inherit; cursor: pointer; }
+input {
+  font-family: inherit;
+  width: 100%;
+  background: var(--panel2);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 16px;
+  padding: 11px 13px;
+  outline: none;
+}
+input:focus { border-color: var(--blue); }
+input::placeholder { color: var(--mut); opacity: .7; }
+
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--panel2);
+  transition: transform .06s ease, opacity .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .35; pointer-events: none; }
+.btn.big { font-size: 18px; padding: 15px 16px; }
+.btn.red { background: var(--red); color: #1A0E0C; }
+.btn.blue { background: var(--blue); color: #10142A; }
+.btn.gold { background: var(--gold); color: #2A2109; }
+.btn.ghost { background: none; border: 2px solid var(--line); color: var(--mut); }
+.btn.mini { display: inline-block; width: auto; font-size: 12px; padding: 3px 10px; border-radius: 8px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 12px 0;
+}
+.lbl { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--mut); margin-bottom: 8px; }
+.small { font-size: 12px; color: var(--mut); }
+.center-note { text-align: center; color: var(--mut); margin: 10px 0; }
+.or { text-align: center; color: var(--mut); font-size: 12px; margin: 14px 0 10px; }
+
+/* ── home ── */
+.home-hero { text-align: center; padding: 34px 0 10px; }
+.logo { font-size: 52px; line-height: 1.1; letter-spacing: .02em; }
+.logo span { color: var(--red); }
+.tagline { color: var(--mut); margin-top: 10px; font-weight: 500; }
+#btn-create { margin-top: 12px; }
+.join-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.join-row input { letter-spacing: .3em; text-align: center; }
+.join-row .btn { width: auto; padding: 11px 18px; }
+#in-name { margin-bottom: 4px; }
+.howto ol { padding-left: 1.4em; font-size: 13.5px; }
+.howto li { margin: 4px 0; }
+.howto-title { font-weight: 700; margin-bottom: 6px; }
+.howto-pts { margin-top: 10px; font-size: 13px; color: var(--mut); }
+.howto-pts b { color: var(--gold); }
+.rules-link { display: inline-block; margin-top: 10px; color: var(--blue); font-size: 13.5px; font-weight: 700; text-decoration: none; border-bottom: 1px dashed var(--blue); }
+.rules-link.inline { margin-top: 0; font-size: 12px; }
+
+/* ── hud ── */
+#hud {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg);
+  padding: 8px 2px;
+  font-size: 12.5px; color: var(--mut);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.phase-chip {
+  background: var(--panel2); border-radius: 99px; padding: 1px 11px;
+  font-weight: 700; color: var(--ink); font-size: 11.5px;
+}
+#hud-judge { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+#judge-dc-bar {
+  background: var(--red-bg); border: 1px solid var(--red); border-radius: 10px;
+  padding: 8px 12px; font-size: 13px; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px; justify-content: space-between;
+}
+#judge-dc-bar .btn { background: var(--red); color: #1A0E0C; }
+
+/* ── lobby ── */
+.lobby-code-box { text-align: center; }
+.lobby-code { font-size: 54px; letter-spacing: .12em; color: var(--gold); line-height: 1.2; }
+#btn-share { margin: 12px 0 8px; }
+.lobby-link { font-size: 11.5px; color: var(--mut); overflow-wrap: anywhere; margin-bottom: 6px; user-select: all; -webkit-user-select: all; }
+.player-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lobby-time { margin-top: 10px; }
+.p-chip {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 99px;
+  padding: 5px 14px; font-size: 14px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.p-chip.you { border-color: var(--blue); }
+.p-chip.dc { opacity: .4; }
+.p-chip .host-mark { font-size: 11px; color: var(--gold); }
+
+/* ── kijun select ── */
+.step-title { text-align: center; font-size: 20px; margin: 6px 0 2px; }
+.badge { display: inline-block; border-radius: 99px; padding: 3px 16px; font-size: 15px; }
+.red-badge { background: var(--red); color: #1A0E0C; }
+.choice-list { display: grid; gap: 8px; margin-bottom: 10px; }
+.choice-row { display: grid; gap: 8px; }
+.choice {
+  background: var(--panel2); border: 2px solid var(--line); border-radius: 10px;
+  color: var(--ink); text-align: left; font-size: 14px; font-weight: 500;
+  padding: 10px 13px; line-height: 1.5;
+}
+.choice.sel { border-color: var(--red); background: var(--red-bg); }
+.choice-row .choice { text-align: center; font-weight: 700; }
+.choice-row .choice.sel { border-color: var(--gold); background: var(--gold-bg); }
+#btn-setup { margin-top: 4px; }
+
+.wait-box { text-align: center; padding: 40px 20px; }
+.wait-spin { font-size: 44px; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .wait-spin { animation: none; } }
+.wait-text { font-weight: 700; font-size: 16px; margin: 12px 0 10px; }
+
+/* ── battle arena ── */
+.kijun-banner {
+  background: var(--gold-bg); border: 1.5px solid var(--gold); border-radius: 10px;
+  padding: 7px 13px; font-size: 13.5px; font-weight: 700; margin-bottom: 10px;
+  position: sticky; top: 42px; z-index: 15;
+}
+.kb-lbl { display: block; font-size: 10.5px; letter-spacing: .15em; color: var(--gold); font-weight: 700; }
+.gold-lbl { color: var(--gold); }
+
+.arena { position: relative; display: grid; gap: 8px; margin: 6px 0 4px; }
+.corner-card {
+  border-radius: var(--radius); padding: 17px 14px 15px; text-align: center;
+  border: 1.5px solid var(--line);
+}
+.red-card { background: var(--red-bg); border-color: var(--red); }
+.blue-card { background: var(--blue-bg); border-color: var(--blue); }
+.empty-card { border-style: dashed; color: var(--mut); padding: 22px 14px; }
+.empty-text { font-size: 13.5px; }
+.corner-tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; margin-bottom: 4px; }
+.red-tag { color: var(--red); }
+.blue-tag { color: var(--blue); }
+.corner-word { font-size: clamp(20px, 6vw, 27px); line-height: 1.35; overflow-wrap: anywhere; }
+.red-card .corner-word { color: var(--red); }
+.blue-card .corner-word { color: var(--blue); }
+.corner-owner { font-size: 11.5px; color: var(--mut); margin-top: 3px; }
+.streak {
+  background: var(--gold); color: #2A2109; border-radius: 99px;
+  padding: 0 8px; font-size: 10.5px; margin-left: 4px;
+}
+.vs-medal {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg);
+  background: var(--bg); border: 3px solid var(--line); border-radius: 50%;
+  width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
+  font-size: 19px; z-index: 5; color: var(--ink);
+}
+
+#judge-controls { display: grid; gap: 8px; margin: 12px 0; }
+.judge-btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#btn-gofinal { margin-top: 4px; }
+
+.input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 12px 0 8px; }
+.input-row .btn { width: auto; padding: 11px 18px; white-space: nowrap; }
+.seed-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.seed-chip {
+  background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue);
+  border-radius: 99px; padding: 3px 13px; font-size: 12.5px; font-weight: 700;
+  cursor: pointer;
+}
+.seed-chip.reroll { background: none; border: 1px dashed var(--line); color: var(--mut); }
+.defeated-box { margin-top: 18px; }
+.defeated-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.defeated-chip {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 2px 10px; font-size: 12.5px; color: var(--mut);
+}
+.defeated-chip b { color: var(--ink); font-weight: 500; text-decoration: line-through; text-decoration-color: var(--red); }
+.defeated-chip .by { font-size: 10.5px; opacity: .8; }
+
+/* ── final ── */
+.final-head { text-align: center; margin: 10px 0; }
+.final-title { font-size: 24px; text-align: center; margin: 10px 0; }
+.final-count { font-size: 62px; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.final-count.hurry { color: var(--red); }
+#final-state { font-weight: 700; }
+#final-state .ok { color: var(--gold); }
+
+.pick-cards { display: grid; gap: 9px; margin: 14px 0; }
+.pick-card {
+  background: var(--panel); border: 2px solid var(--line); border-radius: 12px;
+  color: var(--ink); font-family: "Dela Gothic One", sans-serif; font-size: 19px;
+  padding: 16px 14px; text-align: center; overflow-wrap: anywhere; line-height: 1.4;
+}
+.pick-card.sel { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); }
+
+/* ── result ── */
+.reveal-box {
+  background: var(--panel); border: 1.5px solid var(--gold); border-radius: var(--radius);
+  text-align: center; padding: 20px 16px; margin: 14px 0;
+}
+.reveal-kijun { font-size: clamp(17px, 4.6vw, 21px); color: var(--gold); line-height: 1.6; overflow-wrap: anywhere; }
+.winner-box { text-align: center; padding: 6px 0 2px; }
+.winner-word { font-size: clamp(24px, 7vw, 32px); color: var(--red); overflow-wrap: anywhere; line-height: 1.4; }
+.gain-row, .stand-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 14.5px;
+}
+.gain-row:last-child, .stand-row:last-child { border-bottom: none; }
+.gain-pts { color: var(--gold); font-weight: 700; }
+.stand-rank { color: var(--mut); font-size: 12.5px; margin-right: 8px; }
+.stand-row .pts { font-family: "Dela Gothic One", sans-serif; font-size: 16px; }
+.stand-row.you-row { color: var(--blue); }
+.log-details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--mut); }
+.rule-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; font-size: 13.5px; font-weight: 500; }
+.rule-sel {
+  background: var(--panel2); color: var(--ink); border: 2px solid var(--line);
+  border-radius: 8px; font-family: inherit; font-size: 14px; padding: 6px 10px;
+}
+.rule-sel:disabled { opacity: .55; }
+.fw-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+.fw-row:last-child { border-bottom: none; }
+.fw-word { font-family: "Dela Gothic One", sans-serif; font-size: 16px; overflow-wrap: anywhere; }
+.fw-row.win .fw-word { color: var(--gold); }
+.fw-by { color: var(--mut); font-size: 12.5px; white-space: nowrap; margin-left: 10px; }
+#btn-claim { margin-top: 14px; }
+#btn-endgame { margin-top: 4px; }
+#host-rules { margin-top: 14px; }
+#host-rules summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--mut); }
+#invest-limit { font-weight: 700; }
+#invest-limit.closing { color: var(--red); }
+.log-row { font-size: 13px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.log-row:last-child { border-bottom: none; }
+.log-win { font-weight: 700; }
+.log-win.r { color: var(--red); }
+.log-win.b { color: var(--blue); }
+.log-lose { text-decoration: line-through; color: var(--mut); }
+.log-by { color: var(--mut); font-size: 11px; }
+#btn-next { margin-top: 14px; }
+
+/* ── gameover ── */
+.go-standings { display: grid; gap: 9px; margin: 16px 0 22px; }
+.go-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 16px;
+}
+.go-row.first { border-color: var(--gold); background: var(--gold-bg); }
+.go-rank { font-size: 20px; width: 42px; }
+.go-row.first .go-rank { color: var(--gold); }
+.go-name { font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.go-pts { font-family: "Dela Gothic One", sans-serif; font-size: 19px; }
+#btn-again { margin-bottom: 10px; }
+
+/* ── flash overlay ── */
+#flash {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 11, 18, .78);
+  padding: 20px;
+}
+#flash-inner {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(20px, 6vw, 30px); text-align: center; line-height: 1.6;
+  animation: pop .25s ease-out;
+}
+#flash-inner .w { color: var(--red); }
+#flash-inner .l { color: var(--mut); text-decoration: line-through; font-size: .7em; }
+#flash-inner .sub { display: block; font-family: "Zen Kaku Gothic New", sans-serif; font-size: 13px; color: var(--mut); margin-top: 8px; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #flash-inner { animation: none; } }
+
+/* ── toast ── */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 99px; padding: 8px 20px; font-size: 13.5px; font-weight: 700;
+  z-index: 120; max-width: 88vw; text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+
+/* ── 通信の帯（切断が1.5秒続いたら・席を取られたとき）── 幅320pxでも1行（width: max-content） */
+#net-band {
+  position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 16px);
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+  z-index: 130; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+#net-band.down { background: var(--red-bg); color: var(--ink); border: 1px solid var(--red); }
+#net-band.up { background: var(--blue-bg); color: var(--ink); border: 1px solid var(--blue); }
+#net-band button {
+  background: var(--red); color: #1A0E0C; border: none; border-radius: 99px;
+  padding: 3px 10px; font: inherit; font-weight: 700; cursor: pointer;
+}

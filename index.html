@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>コトバト｜ヒミツのキジュンをめぐるワードバトル大喜利</title>
+<meta name="description" content="親だけが知るヒミツのキジュンをめぐって、ワードとワードが戦うオンライン大喜利パーティゲーム。3〜8人・スマホでそのまま遊べる。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2.0.0">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ ホーム ═══ -->
+  <section id="scr-home" class="screen">
+    <div class="home-hero">
+      <div class="logo">コト<span>バト</span></div>
+      <p class="tagline">ヒミツのキジュンをめぐる<br>ワードバトル大喜利</p>
+    </div>
+    <div class="panel">
+      <label class="lbl" for="in-name">ニックネーム</label>
+      <input id="in-name" maxlength="10" placeholder="なまえ（10文字まで）" autocomplete="off">
+      <button id="btn-create" class="btn red big">ルームをつくる</button>
+      <div class="or">── または ──</div>
+      <div class="join-row">
+        <input id="in-code" inputmode="numeric" maxlength="4" placeholder="4桁コード" autocomplete="off">
+        <button id="btn-join" class="btn blue">参加する</button>
+      </div>
+    </div>
+    <div class="howto panel">
+      <div class="howto-title">あそびかた</div>
+      <ol>
+        <li><b>親</b>だけが「ヒミツのキジュン」を知っている</li>
+        <li>子は自由にワードを出して、王者ワードに挑戦！</li>
+        <li>親はキジュンに照らして<b>軍配</b>を上げる</li>
+        <li>勝敗のクセからキジュンを見抜き、最後の決戦で優勝ワードを出した人の勝ち！</li>
+      </ol>
+      <div class="howto-pts">🏆 優勝 <b>+2pt</b>　👑 王者からの奪取 <b>+1pt</b>（3〜16人・1ラウンド約5分）</div>
+      <a class="rules-link" href="rules.html">📖 くわしいルールを見る</a>
+    </div>
+  </section>
+
+  <!-- ═══ HUD（ゲーム中共通ヘッダー） ═══ -->
+  <header id="hud" class="hide">
+    <span id="hud-round">ラウンド 1/4</span>
+    <span id="hud-phase" class="phase-chip">調査</span>
+    <span id="hud-judge">親: ---</span>
+  </header>
+  <div id="judge-dc-bar" class="hide">
+    ⚠️ 親が切断中…
+    <button id="btn-skipjudge" class="btn mini">親をスキップ</button>
+  </div>
+
+  <!-- ═══ ロビー ═══ -->
+  <section id="scr-lobby" class="screen hide">
+    <div class="lobby-code-box panel">
+      <div class="lbl">ルームコード</div>
+      <div id="lobby-code" class="lobby-code">0000</div>
+      <button id="btn-share" class="btn blue">🔗 招待リンクを送る</button>
+      <div id="lobby-link" class="lobby-link"></div>
+      <div class="small">リンクから開くと、コード入力なしで参加できるよ　<a class="rules-link inline" href="rules.html">📖 ルール</a></div>
+    </div>
+    <div class="panel">
+      <div class="lbl">メンバー <span id="lobby-count"></span></div>
+      <div id="lobby-players" class="player-chips"></div>
+      <div id="lobby-time" class="small lobby-time"></div>
+    </div>
+    <div class="panel">
+      <div class="lbl">⚙️ へやのルール（ホストが変えられるよ）</div>
+      <div class="rule-row"><span>👑 王者ポイント上限（1人・1ラウンド）</span>
+        <select id="sel-cap" class="rule-sel">
+          <option value="0">なし</option><option value="1">1pt</option>
+          <option value="2">2pt</option><option value="3">3pt</option>
+        </select></div>
+      <div class="rule-row"><span>📝 ワード数の上限</span>
+        <select id="sel-words" class="rule-sel">
+          <option value="0">なし</option><option value="10">10ワード</option>
+          <option value="15">15ワード</option><option value="20">20ワード</option>
+          <option value="30">30ワード</option>
+        </select></div>
+      <div class="rule-row"><span>⏱ 調査フェイズの時間</span>
+        <select id="sel-time" class="rule-sel">
+          <option value="0">なし</option><option value="120">2分</option>
+          <option value="180">3分</option><option value="300">5分</option>
+        </select></div>
+      <div class="small">ワード数か時間のどちらかに達したら、自動で決戦フェイズへ！</div>
+    </div>
+    <button id="btn-start" class="btn red big hide">バトル開始！</button>
+    <div id="lobby-hint" class="center-note"></div>
+    <button id="btn-leave" class="btn ghost">ルームを出る</button>
+  </section>
+
+  <!-- ═══ キジュン選び ═══ -->
+  <section id="scr-kijun" class="screen hide">
+
+    <div id="kijun-judge" class="hide">
+      <div class="step-title"><span class="badge red-badge">あなたが親！</span></div>
+      <div class="panel">
+        <div class="lbl">① ヒミツのキジュンを選ぶ <button id="btn-reroll-kijun" class="btn mini ghost">🔁 別の3つ</button></div>
+        <div id="kijun-choices" class="choice-list"></div>
+        <input id="in-kijun-custom" maxlength="50" placeholder="✍️ 自分で書いてもOK" autocomplete="off">
+      </div>
+      <div class="panel">
+        <div class="lbl">② はじめの王者ワードを選ぶ <button id="btn-reroll-word" class="btn mini ghost">🔁 別の3つ</button></div>
+        <div id="word-choices" class="choice-row"></div>
+      </div>
+      <button id="btn-setup" class="btn red big" disabled>バトル開始！</button>
+      <div class="center-note small">キジュンはぜったいヒミツ。子には見えないよ</div>
+    </div>
+
+    <div id="kijun-wait" class="hide">
+      <div class="wait-box panel">
+        <div class="wait-spin">🤫</div>
+        <div id="kijun-wait-text" class="wait-text">親がヒミツのキジュンを選んでいます…</div>
+        <div class="small">キジュンの例：「深夜3時に冷蔵庫の中で見つけたら、いちばんイヤなもの」…なにが来るかは勝敗から見抜くしかない！</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 調査フェイズ（バトル） ═══ -->
+  <section id="scr-battle" class="screen hide">
+    <div id="judge-kijun-banner" class="kijun-banner hide">
+      <span class="kb-lbl">あなたのキジュン</span>
+      <span id="judge-kijun-text"></span>
+    </div>
+
+    <div class="arena">
+      <div class="corner-card red-card">
+        <div class="corner-tag red-tag">👑 暫定チャンピオン <span id="champ-streak" class="streak"></span></div>
+        <div id="champ-word" class="corner-word">---</div>
+        <div id="champ-owner" class="corner-owner"></div>
+      </div>
+      <div class="vs-medal">VS</div>
+      <div id="vs-filled" class="corner-card blue-card hide">
+        <div class="corner-tag blue-tag">⚡ 挑戦ワード</div>
+        <div id="chal-word" class="corner-word">---</div>
+        <div id="chal-owner" class="corner-owner"></div>
+      </div>
+      <div id="vs-empty" class="corner-card empty-card">
+        <div class="empty-text">挑戦者を待っている…</div>
+      </div>
+    </div>
+
+    <div id="invest-limit" class="center-note small"></div>
+    <div id="queue-info" class="center-note small"></div>
+
+    <div id="judge-controls" class="hide">
+      <button id="btn-win-champ" class="btn red big judge-btn">👑 王者の勝ち</button>
+      <button id="btn-win-chal" class="btn blue big judge-btn">⚡ 挑戦者の勝ち</button>
+      <button id="btn-gofinal" class="btn gold">🔔 打ち切って決戦へ！</button>
+    </div>
+
+    <div id="child-controls" class="hide">
+      <div class="input-row">
+        <input id="in-word" maxlength="25" placeholder="ワードを入力…" autocomplete="off">
+        <button id="btn-word" class="btn blue">挑戦！</button>
+      </div>
+      <div id="seed-chips" class="seed-chips"></div>
+      <div id="pending-info" class="center-note small"></div>
+    </div>
+
+    <div class="defeated-box">
+      <div class="lbl">🪦 たおれたワードたち <span id="defeated-count"></span></div>
+      <div id="defeated-list" class="defeated-list"></div>
+    </div>
+  </section>
+
+  <!-- ═══ 決戦フェイズ（入力） ═══ -->
+  <section id="scr-final" class="screen hide">
+    <div class="final-head">
+      <div class="final-title">⚔️ 決戦フェイズ ⚔️</div>
+      <div id="final-count" class="final-count">45</div>
+      <div class="small center-note">「これが一番キジュンに合う」と思うワードを出せ！</div>
+    </div>
+
+    <div id="final-champ-note" class="center-note small"></div>
+
+    <div id="final-child">
+      <div class="input-row">
+        <input id="in-final" maxlength="25" placeholder="最終ワードを入力…" autocomplete="off">
+        <button id="btn-final" class="btn red">提出！</button>
+      </div>
+      <div id="final-state" class="center-note"></div>
+    </div>
+
+    <div id="final-judge" class="hide">
+      <div class="wait-box panel">
+        <div class="wait-spin">⏳</div>
+        <div class="wait-text">みんなが最終ワードを考えている…</div>
+      </div>
+    </div>
+
+    <div id="final-progress" class="center-note"></div>
+  </section>
+
+  <!-- ═══ 決戦フェイズ（親が選ぶ） ═══ -->
+  <section id="scr-pick" class="screen hide">
+    <div class="final-title">🏆 優勝ワードは…？</div>
+    <div id="pick-note" class="center-note small"></div>
+    <div id="pick-cards" class="pick-cards"></div>
+    <button id="btn-pick-confirm" class="btn gold big hide" disabled>このワードを優勝にする！</button>
+  </section>
+
+  <!-- ═══ リザルト／親きめ ═══ -->
+  <section id="scr-result" class="screen hide">
+    <div id="standby-box" class="wait-box panel hide">
+      <div class="wait-spin">👑</div>
+      <div class="wait-text">つぎの親をきめよう！</div>
+      <div class="small">親をやりたい人が下のボタンを押すと、そのままラウンドが始まるよ</div>
+    </div>
+
+    <div id="res-data">
+      <div class="reveal-box">
+        <div class="kb-lbl">ヒミツのキジュンは…</div>
+        <div id="res-kijun" class="reveal-kijun"></div>
+      </div>
+      <div class="winner-box">
+        <div class="kb-lbl gold-lbl">🏆 優勝ワード</div>
+        <div id="res-winner-word" class="winner-word"></div>
+        <div id="res-winner-name" class="corner-owner"></div>
+      </div>
+      <div class="panel" id="finalwords-panel">
+        <div class="lbl">⚔️ 決戦に出そろったワード</div>
+        <div id="res-finalwords"></div>
+      </div>
+      <div class="panel">
+        <div class="lbl">このラウンドの獲得ポイント</div>
+        <div id="res-gains"></div>
+      </div>
+      <details class="panel log-details">
+        <summary>📜 バトルログを見る（感想戦）</summary>
+        <div id="res-log"></div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <div class="lbl">順位</div>
+      <div id="res-standings"></div>
+    </div>
+
+    <button id="btn-claim" class="btn red big">👑 つぎの親になる！</button>
+    <div class="center-note small" id="claim-note"></div>
+
+    <details class="panel hide" id="host-rules">
+      <summary>⚙️ へやのルールを変える（ホスト）</summary>
+      <div class="rule-row"><span>👑 王者ポイント上限（1人・1ラウンド）</span>
+        <select id="sel-cap2" class="rule-sel">
+          <option value="0">なし</option><option value="1">1pt</option>
+          <option value="2">2pt</option><option value="3">3pt</option>
+        </select></div>
+      <div class="rule-row"><span>📝 ワード数の上限</span>
+        <select id="sel-words2" class="rule-sel">
+          <option value="0">なし</option><option value="10">10ワード</option>
+          <option value="15">15ワード</option><option value="20">20ワード</option>
+          <option value="30">30ワード</option>
+        </select></div>
+      <div class="rule-row"><span>⏱ 調査フェイズの時間</span>
+        <select id="sel-time2" class="rule-sel">
+          <option value="0">なし</option><option value="120">2分</option>
+          <option value="180">3分</option><option value="300">5分</option>
+        </select></div>
+      <div class="small">次のラウンドから反映されるよ</div>
+    </details>
+
+    <button id="btn-endgame" class="btn ghost hide">🏁 ゲームをおわって最終結果へ</button>
+  </section>
+
+  <!-- ═══ 最終結果 ═══ -->
+  <section id="scr-gameover" class="screen hide">
+    <div class="final-title">🎉 最終結果 🎉</div>
+    <div id="go-standings" class="go-standings"></div>
+    <button id="btn-again" class="btn red big hide">もういちど遊ぶ！</button>
+    <button id="btn-home" class="btn ghost">ホームにもどる</button>
+  </section>
+
+</div>
+
+<div id="flash" class="hide"><div id="flash-inner"></div></div>
+<div id="toast" class="hide"></div>
+<div id="net-band" class="hide" role="status" aria-live="polite"><span id="net-band-text"></span><button id="net-band-btn" class="hide" type="button">この画面で続ける</button></div>
+
+<script src="net.js?v=2.0.0"></script>
+<script src="client.js?v=2.0.0"></script>
+</body>
+</html>
