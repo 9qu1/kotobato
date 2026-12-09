@@ -93,6 +93,7 @@
   });
 
   socket.on('state', (st) => {
+    if (S && S.phase === 'lobby' && st.phase !== 'lobby') window.kazoe?.('play'); // 遊ばれた回数
     S = st;
     render();
   });
